@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GenZ Café — Where the Vibe Hits Different</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #C8F135;
+    --black: #0a0a0a;
+    --offwhite: #F5F0E8;
+    --pink: #FF6B9D;
+    --blue: #0057FF;
+    --cream: #FFF8EE;
+    --gray: #888;
+    --card-bg: #111;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--offwhite);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(200,241,53,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--lime);
+    letter-spacing: -1px;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--offwhite); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--offwhite);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lime); }
+
+  .nav-cta {
+    background: var(--lime);
+    color: var(--black) !important;
+    padding: 0.5rem 1.3rem;
+    border-radius: 100px;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: #d9ff3d !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 75% 40%, rgba(200,241,53,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 20% 70%, rgba(255,107,157,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 0%, rgba(0,87,255,0.06) 0%, transparent 70%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(200,241,53,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,241,53,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; text-align: center; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(200,241,53,0.12);
+    border: 1px solid rgba(200,241,53,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--lime);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -3px;
+    margin-bottom: 1.8rem;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title .accent { color: var(--lime); }
+  .hero-title .italic { font-style: italic; color: var(--pink); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.65);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, background 0.2s;
+    letter-spacing: -0.02em;
+  }
+  .btn-primary:hover { background: #d9ff3d; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--offwhite);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    border: 1px solid rgba(245,240,232,0.25);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--offwhite); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--lime);
+    letter-spacing: -1px;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--lime);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--black);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .marquee-item::after {
+    content: '✦';
+    font-size: 0.6rem;
+  }
+
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 6rem 3rem; }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.55);
+    max-width: 420px;
+    line-height: 1.65;
+  }
+
+  /* ── MENU ── */
+  #menu { background: #0d0d0d; }
+
+  .menu-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .menu-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: rgba(245,240,232,0.5);
+    border: 1px solid rgba(245,240,232,0.15);
+    border-radius: 100px;
+    padding: 0.5rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: rgba(200,241,53,0.5); color: var(--offwhite); }
+
+  .tab-btn.active {
+    background: var(--lime);
+    color: var(--black);
+    border-color: var(--lime);
+    font-weight: 500;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(245,240,232,0.07);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--lime);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .menu-card:hover { border-color: rgba(200,241,53,0.3); transform: translateY(-4px); }
+  .menu-card:hover::before { transform: scaleX(1); }
+
+  .menu-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .menu-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.03em;
+  }
+
+  .menu-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-price {
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: var(--lime);
+    font-weight: 700;
+  }
+
+  .menu-tag-pill {
+    font-size: 0.7rem;
+    font-family: 'Space Mono', monospace;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    background: rgba(200,241,53,0.1);
+    color: var(--lime);
+    border: 1px solid rgba(200,241,53,0.2);
+    letter-spacing: 0.04em;
+  }
+
+  .menu-tag-pill.popular {
+    background: rgba(255,107,157,0.1);
+    color: var(--pink);
+    border-color: rgba(255,107,157,0.2);
+  }
+
+  /* ── VIBE ── */
+  #vibe { background: var(--black); }
+
+  .vibe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .vibe-card {
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .vibe-card.dark { background: #111; border: 1px solid rgba(245,240,232,0.07); }
+  .vibe-card.lime { background: var(--lime); }
+  .vibe-card.pink { background: var(--pink); }
+  .vibe-card.blue { background: var(--blue); }
+
+  .vibe-icon {
+    font-size: 3.5rem;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    opacity: 0.6;
+  }
+
+  .vibe-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.4rem;
+  }
+
+  .vibe-card.lime .vibe-card-title,
+  .vibe-card.lime .vibe-card-desc,
+  .vibe-card.pink .vibe-card-title,
+  .vibe-card.pink .vibe-card-desc { color: var(--black); }
+
+  .vibe-card-desc { font-size: 0.85rem; opacity: 0.7; line-height: 1.5; }
+
+  .vibe-card.large { grid-column: span 2; min-height: 280px; }
+
+  /* ── HOURS & LOCATION ── */
+  #info { background: #0d0d0d; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(245,240,232,0.07); }
+  .hours-table td { padding: 0.9rem 0; font-size: 0.95rem; }
+  .hours-table td:first-child { color: rgba(245,240,232,0.55); }
+  .hours-table td:last-child { text-align: right; font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--lime); }
+  .hours-table .today td { color: var(--offwhite); }
+  .hours-table .today td:last-child { color: var(--lime); }
+
+  .map-card {
+    background: #111;
+    border: 1px solid rgba(245,240,232,0.07);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .map-placeholder {
+    height: 220px;
+    background: linear-gradient(135deg, #161616 0%, #1a1a1a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(245,240,232,0.07);
+    font-size: 3rem;
+  }
+
+  .map-label {
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+  }
+
+  .map-details { padding: 1.5rem; }
+  .map-address {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .map-city { font-size: 0.85rem; color: rgba(245,240,232,0.5); margin-bottom: 1rem; }
+  .map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--lime);
+    text-decoration: none;
+    border: 1px solid rgba(200,241,53,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+  .map-btn:hover { background: rgba(200,241,53,0.1); }
+
+  /* ── TESTIMONIALS ── */
+  #reviews { background: var(--black); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: #111;
+    border: 1px solid rgba(245,240,232,0.07);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+
+  .review-card:hover { border-color: rgba(200,241,53,0.2); }
+
+  .review-stars { color: var(--lime); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+
+  .review-text {
+    font-size: 0.93rem;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.8);
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    color: var(--black);
+    flex-shrink: 0;
+  }
+
+  .author-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: -0.02em;
+  }
+
+  .author-handle {
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* ── ORDER CTA ── */
+  .order-section {
+    background: var(--lime);
+    padding: 5rem 3rem;
+    text-align: center;
+  }
+
+  .order-section .section-title { color: var(--black); }
+  .order-section .section-sub { color: rgba(0,0,0,0.6); margin: 0 auto 2.5rem; }
+  .order-section .section-tag { color: rgba(0,0,0,0.5); }
+
+  .order-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-black {
+    background: var(--black);
+    color: var(--lime);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s;
+    letter-spacing: -0.02em;
+  }
+  .btn-black:hover { transform: translateY(-2px); }
+
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--black);
+    border: 2px solid var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: -0.02em;
+  }
+  .btn-outline-dark:hover { background: rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    padding: 3rem;
+    border-top: 1px solid rgba(245,240,232,0.06);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--lime);
+    letter-spacing: -1px;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-brand-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.4);
+    line-height: 1.65;
+    max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-links a {
+    font-size: 0.88rem;
+    color: rgba(245,240,232,0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--lime); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(245,240,232,0.06);
+    padding-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.3);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .footer-socials { display: flex; gap: 1.2rem; }
+  .footer-socials a {
+    font-size: 0.78rem;
+    font-family: 'Space Mono', monospace;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-socials a:hover { color: var(--lime); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MENU VISIBILITY ── */
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; }
+  .menu-panel { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .vibe-grid { grid-template-columns: 1fr; }
+    .vibe-card.large { grid-column: 1; }
+    .info-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .order-section { padding: 4rem 1.5rem; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">GenZ<span>Café</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibe">Vibe</a></li>
+    <li><a href="#info">Hours</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Now Open Daily · Jaipur, Rajasthan</div>
+    <h1 class="hero-title">
+      Where the<br/>
+      <span class="accent">Vibe</span> hits<br/>
+      <span class="italic">different.</span>
+    </h1>
+    <p class="hero-sub">Coffee, snacks, and energy built for the generation that does it all. No cap.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu →</a>
+      <a href="#order" class="btn-outline">Order Online</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Menu Items</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Cold Brew</span>
+    <span class="marquee-item">Matcha Latte</span>
+    <span class="marquee-item">Avocado Toast</span>
+    <span class="marquee-item">Boba Tea</span>
+    <span class="marquee-item">Espresso Shots</span>
+    <span class="marquee-item">Vegan Wraps</span>
+    <span class="marquee-item">Study Vibes</span>
+    <span class="marquee-item">Free WiFi</span>
+    <span class="marquee-item">Aesthetic Af</span>
+    <span class="marquee-item">Cold Brew</span>
+    <span class="marquee-item">Matcha Latte</span>
+    <span class="marquee-item">Avocado Toast</span>
+    <span class="marquee-item">Boba Tea</span>
+    <span class="marquee-item">Espresso Shots</span>
+    <span class="marquee-item">Vegan Wraps</span>
+    <span class="marquee-item">Study Vibes</span>
+    <span class="marquee-item">Free WiFi</span>
+    <span class="marquee-item">Aesthetic Af</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <p class="section-tag">// what we serve</p>
+      <h2 class="section-title">The Menu.<br/>Slay every sip.</h2>
+    </div>
+    <p class="section-sub">Crafted for the culture. Whether you're grinding or chilling, we got you.</p>
+  </div>
+
+  <div class="menu-tabs" role="tablist">
+    <button class="tab-btn active" onclick="showTab('coffee')" role="tab">☕ Coffee</button>
+    <button class="tab-btn" onclick="showTab('cold')" role="tab">🧋 Cold Drinks</button>
+    <button class="tab-btn" onclick="showTab('food')" role="tab">🥗 Food</button>
+    <button class="tab-btn" onclick="showTab('specials')" role="tab">⚡ Specials</button>
+  </div>
+
+  <!-- Coffee -->
+  <div id="tab-coffee" class="menu-panel active">
+    <div class="menu-card reveal">
+      <span class="menu-emoji">☕</span>
+      <div class="menu-name">Signature Cold Brew</div>
+      <div class="menu-desc">Steeped 24 hrs, served over ice. Smooth, bold, no bitterness. Just pure fuel.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹180</span>
+        <span class="menu-tag-pill popular">🔥 Popular</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🍵</span>
+      <div class="menu-name">Matcha Latte</div>
+      <div class="menu-desc">Ceremonial grade matcha, oat milk, and a touch of honey. Earthy and smooth.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹200</span>
+        <span class="menu-tag-pill">Vegan</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🥛</span>
+      <div class="menu-name">Iced Espresso Tonic</div>
+      <div class="menu-desc">A shot of bold espresso over sparkling tonic water. Bitter meets bubbly.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹170</span>
+        <span class="menu-tag-pill">New</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">☕</span>
+      <div class="menu-name">Brown Sugar Latte</div>
+      <div class="menu-desc">Espresso with brown sugar syrup and oat milk. Sweet, cozy, main character energy.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹190</span>
+        <span class="menu-tag-pill popular">🔥 Popular</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🫖</span>
+      <div class="menu-name">Dalgona Whip Coffee</div>
+      <div class="menu-desc">Whipped instant coffee cloud over cold milk. The OG TikTok trend, elevated.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹160</span>
+        <span class="menu-tag-pill">Classic</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🌙</span>
+      <div class="menu-name">Midnight Black</div>
+      <div class="menu-desc">Double ristretto over volcanic rock ice. No sugar, no mercy. Pure dark energy.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹150</span>
+        <span class="menu-tag-pill">Intense</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cold Drinks -->
+  <div id="tab-cold" class="menu-panel">
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🧋</span>
+      <div class="menu-name">Classic Boba Milk Tea</div>
+      <div class="menu-desc">Taiwanese black tea, fresh milk, chewy tapioca pearls. A cult classic.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹210</span>
+        <span class="menu-tag-pill popular">🔥 Popular</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🍓</span>
+      <div class="menu-name">Strawberry Refresher</div>
+      <div class="menu-desc">Real strawberry purée, lemonade, and mint on crushed ice. Summer in a cup.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹180</span>
+        <span class="menu-tag-pill">Seasonal</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🥭</span>
+      <div class="menu-name">Mango Lassi Cooler</div>
+      <div class="menu-desc">Thick mango pulp blended with yogurt and cardamom. Desi but make it aesthetic.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹190</span>
+        <span class="menu-tag-pill popular">🔥 Popular</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">💜</span>
+      <div class="menu-name">Lavender Lemonade</div>
+      <div class="menu-desc">House-made lavender syrup, fresh lemon, sparkling water. Purple is a vibe.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹170</span>
+        <span class="menu-tag-pill">Aesthetic</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Food -->
+  <div id="tab-food" class="menu-panel">
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🥑</span>
+      <div class="menu-name">Smashed Avocado Toast</div>
+      <div class="menu-desc">Multigrain sourdough, smashed avo, micro herbs, chilli flakes, poached egg.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹280</span>
+        <span class="menu-tag-pill popular">🔥 Popular</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🌯</span>
+      <div class="menu-name">Grilled Paneer Wrap</div>
+      <div class="menu-desc">Tandoori paneer, sriracha mayo, crispy lettuce, bell peppers. Protein-loaded.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹260</span>
+        <span class="menu-tag-pill">High Protein</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🫓</span>
+      <div class="menu-name">Cheese Garlic Sourdough</div>
+      <div class="menu-desc">Thick-cut sourdough, garlic compound butter, melted three-cheese blend.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹220</span>
+        <span class="menu-tag-pill">Bestseller</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🥗</span>
+      <div class="menu-name">Quinoa Power Bowl</div>
+      <div class="menu-desc">Quinoa, roasted veggies, tahini drizzle, seeds. Literally good for your soul.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹310</span>
+        <span class="menu-tag-pill">Vegan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Specials -->
+  <div id="tab-specials" class="menu-panel">
+    <div class="menu-card reveal" style="border-color: rgba(200,241,53,0.3);">
+      <span class="menu-emoji">⚡</span>
+      <div class="menu-name">GenZ Power Combo</div>
+      <div class="menu-desc">Cold Brew + Avocado Toast + Free Sticker Pack. Best deal of your day.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹420</span>
+        <span class="menu-tag-pill popular">🔥 Deal</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">📚</span>
+      <div class="menu-name">Study Session Bundle</div>
+      <div class="menu-desc">Any large drink + snack + unlimited WiFi all day. Grind in peace.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹350</span>
+        <span class="menu-tag-pill">Weekdays</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-emoji">🌅</span>
+      <div class="menu-name">Sunrise Brekkie Box</div>
+      <div class="menu-desc">Coffee + sourdough toast + fresh fruit cup. Morning done right.</div>
+      <div class="menu-footer">
+        <span class="menu-price">₹380</span>
+        <span class="menu-tag-pill">9AM–12PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIBE SECTION -->
+<section id="vibe">
+  <p class="section-tag reveal">// the experience</p>
+  <h2 class="section-title reveal">The GenZ Café<br/>Difference.</h2>
+  <div class="vibe-grid">
+    <div class="vibe-card lime reveal">
+      <span class="vibe-icon">📶</span>
+      <div class="vibe-card-title">Blazing Fast WiFi</div>
+      <div class="vibe-card-desc">1 Gbps dedicated to you. Stream, work, upload without limits. No throttling, no excuses.</div>
+    </div>
+    <div class="vibe-card dark reveal">
+      <span class="vibe-icon">🎵</span>
+      <div class="vibe-card-title">Curated Playlist</div>
+      <div class="vibe-card-desc">LoFi beats to study. Hyperpop to hype. The soundtrack switches with the vibe.</div>
+    </div>
+    <div class="vibe-card pink large reveal" style="background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB3 100%);">
+      <span class="vibe-icon">📸</span>
+      <div class="vibe-card-title" style="font-size: 2rem;">Aesthetic AF Interiors</div>
+      <div class="vibe-card-desc" style="font-size: 1rem; max-width: 400px;">Every corner is Instagram-ready. Because your feed deserves better. Neon walls, cozy booths, great lighting — we built it for content and comfort equally.</div>
+    </div>
+    <div class="vibe-card blue reveal">
+      <span class="vibe-icon">🌱</span>
+      <div class="vibe-card-title">Sustainable Choices</div>
+      <div class="vibe-card-desc">Compostable cups, locally sourced beans, zero single-use plastic. We care fr.</div>
+    </div>
+    <div class="vibe-card dark reveal">
+      <span class="vibe-icon">💳</span>
+      <div class="vibe-card-title">Tap to Pay</div>
+      <div class="vibe-card-desc">UPI, cards, wallets — pay how you want. No friction, just flow.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & INFO -->
+<section id="info">
+  <p class="section-tag reveal">// find us</p>
+  <h2 class="section-title reveal">Hours &amp;<br/>Location.</h2>
+  <div class="info-grid">
+    <div class="reveal">
+      <p style="font-size:0.85rem; color:rgba(245,240,232,0.5); margin-bottom:1.5rem; line-height:1.6;">We're open long hours because ambition doesn't clock out. Come early, stay late.</p>
+      <table class="hours-table">
+        <tr class="today">
+          <td>Monday – Friday</td>
+          <td>7:00 AM – 11:00 PM</td>
+        </tr>
+        <tr>
+          <td>Saturday</td>
+          <td>8:00 AM – 12:00 AM</td>
+        </tr>
+        <tr>
+          <td>Sunday</td>
+          <td>9:00 AM – 10:00 PM</td>
+        </tr>
+        <tr>
+          <td>Public Holidays</td>
+          <td>10:00 AM – 9:00 PM</td>
+        </tr>
+      </table>
+      <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+        <a href="tel:+919999999999" class="map-btn" style="text-decoration:none;">📞 +91 99999 99999</a>
+        <a href="mailto:hello@genzcafe.in" class="map-btn" style="text-decoration:none;">✉ hello@genzcafe.in</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="map-card">
+        <div class="map-placeholder">
+          <span>📍</span>
+          <span class="map-label">Jaipur, Rajasthan</span>
+        </div>
+        <div class="map-details">
+          <div class="map-address">42, C-Scheme, Near Ajmeri Gate</div>
+          <div class="map-city">Jaipur, Rajasthan — 302001</div>
+          <a href="https://maps.google.com" target="_blank" class="map-btn">↗ Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="section-tag reveal">// the tea ☕</p>
+  <h2 class="section-title reveal">People are<br/>talking.</h2>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Literally my second home. The cold brew slaps and the WiFi never disconnects mid-submit. 10/10 no notes."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:#C8F135;">AK</div>
+        <div>
+          <div class="author-name">Aanya Kapoor</div>
+          <div class="author-handle">@aanyakpoor</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The matcha latte is unreal. And the aesthetic?? Every corner is a potential Instagram post. Main character era unlocked."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:#FF6B9D;">RS</div>
+        <div>
+          <div class="author-name">Rohan Sharma</div>
+          <div class="author-handle">@rohans_gram</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Came for the boba, stayed for the vibe. The playlist is always sending. Shoutout to the team fr fr."</p>
+      <div class="review-author">
+        <div class="author-avatar" style="background:#0057FF; color:#C8F135;">PM</div>
+        <div>
+          <div class="author-name">Priya Mehta</div>
+          <div class="author-handle">@priya.moments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-section" id="order">
+  <p class="section-tag">// ready to order?</p>
+  <h2 class="section-title" style="margin-bottom:1rem;">Come through.<br/>We're ready.</h2>
+  <p class="section-sub">Walk in, order ahead, or get it delivered. Whatever works for your schedule.</p>
+  <div class="order-actions">
+    <a href="#" class="btn-black">📱 Order on Zomato</a>
+    <a href="#" class="btn-black">🛵 Order on Swiggy</a>
+    <a href="#menu" class="btn-outline-dark">View Full Menu</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">GenZCafé</div>
+      <p class="footer-brand-desc">The café built for the generation that does it all. Coffee, community, and good vibes — no cap.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#vibe">The Vibe</a></li>
+        <li><a href="#info">Find Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Franchise</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 GenZ Café. All rights reserved. Built different.</span>
+    <div class="footer-socials">
+      <a href="#">IG</a>
+      <a href="#">TW</a>
+      <a href="#">YT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  function showTab(tab) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children in grid
+  document.querySelectorAll('.menu-panel, .reviews-grid, .vibe-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((card, i) => {
+      card.style.transitionDelay = (i * 0.08) + 's';
+    });
+  });
+</script>
+</body>
+</html>
